@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Notifications</title>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Links -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .notif-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .notif-item.unread {
+            border-left: 4px solid var(--primary);
+            background-color: #F0FDF4; /* Light success tint */
+        }
+
+        [data-theme="dark"] .notif-item.unread {
+            background-color: #064E3B;
+        }
+
+        .notif-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background-color: var(--bg-app);
+            color: var(--text-secondary);
+        }
+
+        .notif-icon-info { color: var(--info); background-color: #EFF6FF; }
+        .notif-icon-success { color: var(--success); background-color: #EFF6FF; }
+        .notif-icon-warning { color: var(--warning); background-color: #FFFBEB; }
+    </style>
+</head>
+<body>
+
+    <!-- Device Frame Simulator -->
+    <div class="device-container">
+        
+        
+
+        
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-title-group">
+                <a href="#" onclick="goBack()" style="color: var(--text-primary); margin-right: 8px; font-size: 16px;"><i class="fas fa-chevron-left"></i></a>
+                <h1>Notifications</h1>
+            </div>
+            <div>
+                <a href="#" onclick="markAllAsRead()" style="font-size: 12px; color: var(--primary); font-weight: 700; text-decoration: none;">Read All</a>
+            </div>
+        </header>
+
+        <!-- Screen Content -->
+        <div class="device-screen">
+            <div class="app-content" id="notifContainer" style="gap: 10px;">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Indicator -->
+        <div class="device-nav-bar">
+            <div class="nav-indicator"></div>
+        </div>
+
+    </div>
+
+    <!-- Core Script Links -->
+    <script src="../js/config.js"></script><script src="../js/app.js"></script>
+    <script>
+        const user = getCurrentUser();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!user) return;
+            renderNotifications();
+        });
+
+        const renderNotifications = async () => {
+            const notifContainer = document.getElementById('notifContainer');
+            if (!notifContainer) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/notifications?role=${user.role}`);
+                const userNotifs = await response.json();
+
+                if (userNotifs.length === 0) {
+                    notifContainer.innerHTML = `
+                        <div style="text-align: center; padding: 48px 16px;">
+                            <i class="fas fa-bell-slash" style="font-size: 48px; color: var(--text-muted); margin-bottom: 12px;"></i>
+                            <p style="color: var(--text-secondary);">No alerts yet.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+            notifContainer.innerHTML = userNotifs.map(n => {
+                let iconClass = 'info-circle';
+                let boxClass = 'notif-icon-info';
+                if (n.type === 'success') { iconClass = 'check-circle'; boxClass = 'notif-icon-success'; }
+                if (n.type === 'warning') { iconClass = 'exclamation-triangle'; boxClass = 'notif-icon-warning'; }
+
+                return `
+                    <div class="notif-item ${n.read ? '' : 'unread'}" onclick="readNotification('${n.id}')">
+                        <div class="notif-icon-box ${boxClass}">
+                            <i class="fas fa-${iconClass}"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${n.title}</h4>
+                            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4;">${n.body}</p>
+                            <span style="font-size: 10px; color: var(--text-muted); display: block; margin-top: 6px;">${n.time}</span>
+                        </div>
+                    </div>
+                `;
+            }).reverse().join('');
+            
+            } catch (err) {
+                console.error("Failed to load notifications:", err);
+            }
+        };
+
+        const readNotification = async (id) => {
+            try {
+                await fetch(`${API_BASE_URL}/notifications/${id}/read`, { method: 'PUT' });
+                renderNotifications();
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        const markAllAsRead = async () => {
+            try {
+                await fetch(`${API_BASE_URL}/notifications/readAll?role=${user.role}`, { method: 'PUT' });
+                showToast('All notifications marked as read', 'success');
+                renderNotifications();
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        const goBack = () => {
+            if (user.role === 'admin') window.location.href = 'admin-dashboard.html';
+            else if (user.role === 'driver') window.location.href = 'driver-dashboard.html';
+            else window.location.href = 'citizen-dashboard.html';
+        };
+    </script>
+</body>
+</html>

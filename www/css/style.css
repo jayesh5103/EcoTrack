@@ -1,0 +1,251 @@
+/* 
+   EcoTrack Base Stylesheet
+   Contains CSS Custom Properties (Theme variables), Reset, Global Layouts,
+   and a custom Phone Wrapper for desktop viewing.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #10B981;
+    --primary-hover: #059669;
+    --primary-light: #D1FAE5;
+    --secondary: #0D9488;
+    --secondary-hover: #0F766E;
+    --secondary-light: #CCFBF1;
+    
+    --bg-app: #F9FAFB;
+    --bg-card: #FFFFFF;
+    --bg-body: #E5E7EB;
+    
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #9CA3AF;
+    --text-on-primary: #FFFFFF;
+    
+    --border: #F3F4F6;
+    --border-dark: #E5E7EB;
+    
+    --success: #10B981;
+    --info: #3B82F6;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+    
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] {
+    --bg-app: #0F172A;
+    --bg-card: #1E293B;
+    --text-primary: #F9FAFB;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --border: #1E293B;
+    --border-dark: #334155;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    --bg-body: #020617;
+}
+
+/* Reset styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-body);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px 0;
+    color: var(--text-primary);
+}
+
+/* Device Mockup Wrapper for Desktop */
+.device-container {
+    position: relative;
+    width: 412px;
+    height: 844px; /* Standard phone aspect ratio */
+    margin: auto;
+    background: #000000;
+    border-radius: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 12px #1e293b, 0 0 0 13px #0f172a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Phone Status Bar */
+.device-status-bar {
+    height: 36px;
+    background: var(--bg-app);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    z-index: 100;
+    user-select: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.status-bar-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.status-bar-time {
+    letter-spacing: -0.1px;
+}
+
+/* Phone Notch/Punch Hole */
+.device-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 24px;
+    background: #000000;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    z-index: 200;
+}
+
+/* Screen Content Area */
+.device-screen {
+    flex: 1;
+    background-color: var(--bg-app);
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+}
+
+.device-screen::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome/Safari */
+}
+
+/* Navigation Indicator (Bottom Bar for gesture controls) */
+.device-nav-bar {
+    height: 24px;
+    background: var(--bg-app);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    user-select: none;
+}
+
+.nav-indicator {
+    width: 120px;
+    height: 5px;
+    background-color: var(--text-muted);
+    border-radius: 100px;
+    opacity: 0.5;
+}
+
+/* App Containers */
+.app-header {
+    height: 64px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    box-shadow: var(--shadow-sm);
+}
+
+.app-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.app-title-group h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.app-logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-light);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.app-content {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 84px; /* Account for bottom navigation height */
+}
+
+/* Utility Classes */
+.flex-row { display: flex; align-items: center; }
+.flex-column { display: flex; flex-direction: column; }
+.space-between { justify-content: space-between; }
+.center { justify-content: center; align-items: center; }
+.text-center { text-align: text-center; }
+.w-100 { width: 100%; }
+.m-b-8 { margin-bottom: 8px; }
+.m-b-16 { margin-bottom: 16px; }
+.m-b-24 { margin-bottom: 24px; }
+.m-t-8 { margin-top: 8px; }
+.m-t-16 { margin-top: 16px; }
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    body {
+        background-color: var(--bg-app);
+    }
+    .device-container {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .device-notch {
+        display: none;
+    }
+    .device-status-bar {
+        padding: 0 16px;
+        height: 40px; /* slightly taller on true mobile */
+    }
+}

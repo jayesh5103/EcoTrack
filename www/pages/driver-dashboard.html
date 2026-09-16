@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Driver Console</title>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <!-- Custom Style Links -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .driver-hero {
+            background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .driver-hero-text h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .driver-hero-text p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .driver-avatar-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border-dark);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .checkpoint-checked {
+            background-color: #F0FDF4 !important;
+            opacity: 0.8;
+        }
+
+        [data-theme="dark"] .checkpoint-checked {
+            background-color: #064E3B !important;
+        }
+
+        .checkpoint-icon {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .pilot-profile-details {
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Device Frame Simulator -->
+    <div class="device-container">
+        
+        
+
+        
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-title-group">
+                <div class="app-logo-icon" style="background-color: var(--secondary-light); color: var(--secondary);">
+                    <i class="fas fa-truck-moving"></i>
+                </div>
+                <div>
+                    <h1>EcoTrack</h1>
+                    <span style="font-size: 10px; color: var(--secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Driver Console</span>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a href="notifications.html" style="position: relative; color: var(--text-primary); font-size: 20px;">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge-dot" style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background-color: var(--danger); border-radius: 50%;"></span>
+                </a>
+                <a href="#" id="logoutBtn" style="color: var(--text-secondary); font-size: 18px;"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </header>
+
+        <!-- Screen Content -->
+        <div class="device-screen">
+            <div class="app-content">
+                
+                <!-- Driver Hero welcome -->
+                <div class="driver-hero">
+                    <div class="driver-hero-text">
+                        <h2>Pilot: <span id="driverName">Rajesh</span></h2>
+                        <p><i class="fas fa-id-card"></i> Lic: DL-1234567890</p>
+                    </div>
+                    <div class="driver-avatar-circle">
+                        <i class="fas fa-truck-pilot"></i>
+                    </div>
+                </div>
+
+                <!-- Assigned Vehicle & Route Details -->
+                <div class="card">
+                    <div class="flex-row space-between">
+                        <h3 class="card-title">Duty Assignment Details</h3>
+                        <span id="driverRouteStatus" class="badge badge-warning">Off Route</span>
+                    </div>
+                    
+                    <div class="pilot-profile-details">
+                        <div class="flex-row space-between">
+                            <span style="color: var(--text-secondary);">Vehicle Plate</span>
+                            <strong style="color: var(--text-primary);">MH-12-EQ-8833</strong>
+                        </div>
+                        <div class="flex-row space-between" style="border-top: 1px solid var(--border); padding-top: 8px;">
+                            <span style="color: var(--text-secondary);">Route Code</span>
+                            <strong style="color: var(--secondary);">R04 - Ward 4 Green Line</strong>
+                        </div>
+                        <div class="flex-row space-between" style="border-top: 1px solid var(--border); padding-top: 8px;">
+                            <span style="color: var(--text-secondary);">Assigned Shift</span>
+                            <strong style="color: var(--text-primary);">Morning (08:00 AM - 02:00 PM)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaflet Driver Map Container -->
+                <div id="driverMap" style="height: 200px; width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-dark); z-index: 1;"></div>
+                
+                <!-- GPS Sharing Overlay Banner -->
+                <div class="card" style="background-color: var(--border); text-align: center; border-style: dashed; border-color: var(--text-muted); margin-top: 12px;">
+                    <div id="gpsShareText" style="font-size: 13px; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        GPS sharing inactive
+                    </div>
+                </div>
+
+                <!-- Collection Progress Meter -->
+                <div class="card">
+                    <div class="flex-row space-between">
+                        <h3 class="card-title" style="font-size: 14px;">Collection Progress</h3>
+                        <span id="driverProgressText" style="font-size: 13px; font-weight: 700; color: var(--primary);">0% Completed</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="driverProgressFill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Checkpoints list -->
+                <div class="flex-column" style="gap: 8px;">
+                    <h3 style="font-size: 14px; font-weight: 700;">Route Checkpoints</h3>
+                    
+                    <div class="list-group">
+                        <!-- Checkpoint 1 -->
+                        <div class="list-item" id="checkpoint1">
+                            <div class="list-item-content">
+                                <div class="checkpoint-icon"><i class="far fa-circle"></i></div>
+                                <div class="list-item-details">
+                                    <h4>Stop 1: Kothrud Depot Bus Stand</h4>
+                                    <p>Primary garbage container bin</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Wet Waste</span>
+                        </div>
+
+                        <!-- Checkpoint 2 -->
+                        <div class="list-item" id="checkpoint2">
+                            <div class="list-item-content">
+                                <div class="checkpoint-icon"><i class="far fa-circle"></i></div>
+                                <div class="list-item-details">
+                                    <h4>Stop 2: VIP Road Housing Society</h4>
+                                    <p>Community container bay</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-success">Wet Waste</span>
+                        </div>
+
+                        <!-- Checkpoint 3 -->
+                        <div class="list-item" id="checkpoint3">
+                            <div class="list-item-content">
+                                <div class="checkpoint-icon"><i class="far fa-circle"></i></div>
+                                <div class="list-item-details">
+                                    <h4>Stop 3: Kothrud Central Park Gate</h4>
+                                    <p>Road corner twin bins</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-info">Dry Waste</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Action controls -->
+                <div class="flex-column" style="gap: 12px; margin-top: 8px;">
+                    <button class="btn btn-primary" id="startRouteBtn">
+                        Start Collection Route <i class="fas fa-play"></i>
+                    </button>
+                    <button class="btn btn-danger" id="endRouteBtn" style="display: none; background-color: var(--danger); box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);">
+                        End Collection Route <i class="fas fa-stop"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        
+
+    </div>
+
+    <!-- Core Script Links -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+    <script src="../js/config.js"></script><script src="../js/app.js"></script>
+    <script src="../js/driver.js"></script>
+</body>
+</html>

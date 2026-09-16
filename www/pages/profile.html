@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Profile & Settings</title>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Links -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .profile-hero {
+            text-align: center;
+            padding: 16px;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .profile-avatar-lg {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-size: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            border: 3px solid var(--border);
+        }
+
+        .settings-list {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-toggle {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--border-dark);
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider-toggle:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider-toggle {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider-toggle:before {
+            transform: translateX(20px);
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 8px 0;
+        }
+
+        .rating-stars i {
+            font-size: 28px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color var(--transition-fast);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Device Frame Simulator -->
+    <div class="device-container">
+        
+        
+
+        
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-title-group">
+                <a href="citizen-dashboard.html" style="color: var(--text-primary); margin-right: 8px; font-size: 16px;"><i class="fas fa-chevron-left"></i></a>
+                <h1>Profile & Settings</h1>
+            </div>
+        </header>
+
+        <!-- Screen Content -->
+        <div class="device-screen">
+            <div class="app-content">
+                
+                <!-- Profile Card -->
+                <div class="profile-hero">
+                    <div class="profile-avatar-lg">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary);" id="citizenProfileName">Naman Sharma</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Ward 4 Citizen • Active since 2026</p>
+                    
+                    <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; width: auto; margin-top: 12px;" onclick="showToast('Profile editing is a mock simulation.', 'info')">
+                        Edit Profile <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+
+                <!-- Contact details -->
+                <div class="card">
+                    <h3 class="card-title">Contact & Location</h3>
+                    <form id="profileUpdateForm" class="flex-column" style="gap: 8px; font-size: 13px;">
+                        <div class="flex-column" style="gap: 4px;">
+                            <label style="color: var(--text-secondary);">Phone Number</label>
+                            <input type="text" id="profilePhone" class="form-input" required>
+                        </div>
+                        <div class="flex-column" style="gap: 4px; padding-top: 8px;">
+                            <label style="color: var(--text-secondary);">Address</label>
+                            <input type="text" id="profileAddress" class="form-input" required>
+                        </div>
+                        <div class="flex-column" style="gap: 4px; padding-top: 8px;">
+                            <label style="color: var(--text-secondary);">Municipal Ward</label>
+                            <input type="text" id="profileWard" class="form-input" placeholder="e.g. Ward 4" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 8px; font-size: 13px; padding: 8px;">
+                            Save Changes <i class="fas fa-save"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Settings Switch List -->
+                <div class="flex-column" style="gap: 8px;">
+                    <h3 style="font-size: 15px; font-weight: 700;">Application Preferences</h3>
+                    
+                    <div class="settings-list">
+                        <!-- Dark theme toggle -->
+                        <div class="settings-item">
+                            <div class="flex-row" style="gap: 10px;">
+                                <i class="fas fa-moon" style="color: var(--text-secondary);"></i>
+                                <span>Dark Mode Theme</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="darkThemeToggle">
+                                <span class="slider-toggle"></span>
+                            </label>
+                        </div>
+                        
+                        <!-- SMS Alert toggler -->
+                        <div class="settings-item">
+                            <div class="flex-row" style="gap: 10px;">
+                                <i class="fas fa-sms" style="color: var(--text-secondary);"></i>
+                                <span>SMS Pickup Notifications</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked onchange="showToast('Notification settings saved', 'success')">
+                                <span class="slider-toggle"></span>
+                            </label>
+                        </div>
+
+                        <!-- Location GPS settings -->
+                        <div class="settings-item">
+                            <div class="flex-row" style="gap: 10px;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--text-secondary);"></i>
+                                <span>Always-On GPS Fetch</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" onchange="showToast('GPS polling settings saved', 'success')">
+                                <span class="slider-toggle"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Form -->
+                <div class="card">
+                    <h3 class="card-title">Rate EcoTrack App</h3>
+                    <p class="card-subtitle">Share your operational experience with us.</p>
+                    
+                    <form id="feedbackForm" class="flex-column" style="gap: 12px;">
+                        <!-- Star container -->
+                        <div class="rating-stars" id="feedbackStars">
+                            <i class="far fa-star" data-val="1"></i>
+                            <i class="far fa-star" data-val="2"></i>
+                            <i class="far fa-star" data-val="3"></i>
+                            <i class="far fa-star" data-val="4"></i>
+                            <i class="far fa-star" data-val="5"></i>
+                        </div>
+
+                        <textarea id="feedbackComments" class="form-input" rows="3" placeholder="Tell us what we can improve..." style="resize: none;" required></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            Submit Review <i class="fas fa-check"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Version -->
+                <div style="text-align: center; margin-top: 12px; font-size: 11px; color: var(--text-muted);">
+                    <p>EcoTrack Mobile App • Build v1.0.0-Beta</p>
+                    <p style="margin-top: 4px;">Powered by Android Capacitor Wrapper</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Tab Navigation -->
+        <nav class="bottom-nav">
+            <a href="citizen-dashboard.html" class="bottom-nav-item">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="tracking.html" class="bottom-nav-item">
+                <i class="fas fa-map-marked-alt"></i>
+                Track
+            </a>
+            <a href="complaints.html" class="bottom-nav-item">
+                <i class="fas fa-clipboard-list"></i>
+                Complaints
+            </a>
+            <a href="profile.html" class="bottom-nav-item bottom-nav-item-active">
+                <i class="fas fa-user-circle"></i>
+                Profile
+            </a>
+        </nav>
+
+        
+
+    </div>
+
+    <!-- Core Script Links -->
+    <script src="../js/config.js"></script><script src="../js/app.js"></script>
+    <script src="../js/citizen.js"></script>
+    <script>
+        // Sync profile details if changed dynamically
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('citizenProfileName').textContent = user.name;
+                document.getElementById('profilePhone').value = user.phone || '';
+                document.getElementById('profileAddress').value = user.address || '';
+                document.getElementById('profileWard').value = user.ward || '';
+            }
+
+            const profileUpdateForm = document.getElementById('profileUpdateForm');
+            if (profileUpdateForm) {
+                profileUpdateForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const newPhone = document.getElementById('profilePhone').value;
+                    const newAddress = document.getElementById('profileAddress').value;
+                    const newWard = document.getElementById('profileWard').value;
+
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/users/${user.email}/profile`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ phone: newPhone, address: newAddress, ward: newWard })
+                        });
+                        
+                        if (response.ok) {
+                            const updatedUser = await response.json();
+                            sessionStorage.setItem('ecotrack_current_user', JSON.stringify(updatedUser));
+                            showToast('Profile updated successfully!', 'success');
+                        } else {
+                            showToast('Failed to update profile', 'danger');
+                        }
+                    } catch (err) {
+                        showToast('Network error while updating', 'danger');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

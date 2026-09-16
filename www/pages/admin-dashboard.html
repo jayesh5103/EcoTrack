@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Officer Panel</title>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Links -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .admin-hero {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-hero-text h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .admin-hero-text p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .admin-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-card p {
+            font-size: 10px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Nav Tabs vertical / horizontal list */
+        .admin-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: none;
+        }
+
+        .admin-tabs::-webkit-scrollbar { display: none; }
+
+        .admin-tab-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            background-color: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .admin-tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .admin-tab-content {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .admin-tab-content.active {
+            display: flex;
+        }
+
+        /* Tables styling */
+        .table-wrapper {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--border);
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Device Frame Simulator -->
+    <div class="device-container">
+        
+        
+
+        
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-title-group">
+                <div class="app-logo-icon" style="background-color: #DBEAFE; color: #2563EB;">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div>
+                    <h1>EcoTrack</h1>
+                    <span style="font-size: 10px; color: #2563EB; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Officer Panel</span>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a href="#" id="logoutBtn" style="color: var(--text-secondary); font-size: 18px;"><i class="fas fa-sign-out-alt"></i></a>
+            </div>
+        </header>
+
+        <!-- Screen Content -->
+        <div class="device-screen">
+            <div class="app-content" style="padding-bottom: 32px;">
+                
+                <!-- Officer Hero banner -->
+                <div class="admin-hero">
+                    <div class="admin-hero-text">
+                        <h2>Hi, <span id="adminOfficerName">Officer</span></h2>
+                        <p><i class="fas fa-building"></i> Solid Waste Wing</p>
+                    </div>
+                    <div class="admin-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                </div>
+
+                <!-- Stats counters grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="statCitizens">0</h3>
+                        <p>Citizens</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statDrivers">0</h3>
+                        <p>Drivers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statVehicles">0/0</h3>
+                        <p>Vehicles</p>
+                    </div>
+                </div>
+                
+                <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: -8px;">
+                    <div class="stat-card" style="border-left: 3px solid var(--danger);">
+                        <h3 id="statPending" style="color: var(--danger);">0</h3>
+                        <p>Pending Tickets</p>
+                    </div>
+                    <div class="stat-card" style="border-left: 3px solid var(--success);">
+                        <h3 id="statResolved" style="color: var(--success);">0</h3>
+                        <p>Resolved Tickets</p>
+                    </div>
+                </div>
+
+                <!-- Tab filters horizontal scroller -->
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" onclick="switchAdminTab('complaintsDesk', this)">Complaints Desk</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('wardRoutes', this)">Wards & Routes</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('vehicleDrivers', this)">Fleets & Pilots</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('broadcastAlerts', this)">Broadcasts</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('analyticsReports', this)">Reports</button>
+                </div>
+
+                <!-- TAB 1: COMPLAINTS DESK -->
+                <div id="complaintsDesk" class="admin-tab-content active">
+                    <h3 style="font-size: 15px; font-weight: 700;">Active Complaint Tickets</h3>
+                    <div id="adminComplaintsList" class="list-group">
+                        <!-- Populated dynamically by admin.js -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: WARDS & ROUTES -->
+                <div id="wardRoutes" class="admin-tab-content">
+                    
+                    <!-- Wards Management -->
+                    <div class="flex-column" style="gap: 8px;">
+                        <h3 style="font-size: 14px; font-weight: 700;">Ward Management</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Supervisor</th>
+                                        <th>Act</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wardsTableBody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Add Ward Form -->
+                        <form id="addWardForm" class="card" style="margin-top: 4px; gap: 8px;">
+                            <h4 style="font-size: 13px; font-weight: 700;">Add New Locality Ward</h4>
+                            <div class="form-row">
+                                <input type="text" id="wardId" class="form-input" placeholder="W99" required style="width: 70px;">
+                                <input type="text" id="wardName" class="form-input" placeholder="Ward name" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="wardSupervisor" class="form-input" placeholder="Supervisor Name" required>
+                                <button type="submit" class="btn btn-primary" style="width: 80px; padding: 0;">Add</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Routes Management -->
+                    <div class="flex-column" style="gap: 8px; margin-top: 12px;">
+                        <h3 style="font-size: 14px; font-weight: 700;">Route Configuration</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Route Details</th>
+                                        <th>Truck</th>
+                                        <th>Act</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="routesTableBody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Add Route Form -->
+                        <form id="addRouteForm" class="card" style="margin-top: 4px; gap: 8px;">
+                            <h4 style="font-size: 13px; font-weight: 700;">Create Route Assignment</h4>
+                            <div class="form-row">
+                                <input type="text" id="routeId" class="form-input" placeholder="R99" required style="width: 70px;">
+                                <input type="text" id="routeName" class="form-input" placeholder="Route name / Lane loop" required>
+                            </div>
+                            <div class="form-row">
+                                <select id="routeVehicle" class="form-input" style="flex: 1;">
+                                    <option value="V01">Truck MH-12-EQ-8833</option>
+                                    <option value="V02">Truck MH-12-AS-4500</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary" style="width: 80px; padding: 0;">Create</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB 3: FLEETS & PILOTS -->
+                <div id="vehicleDrivers" class="admin-tab-content">
+                    
+                    <!-- Vehicle Table -->
+                    <div class="flex-column" style="gap: 8px;">
+                        <h3 style="font-size: 14px; font-weight: 700;">Vehicle Fleet Status</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Plate</th>
+                                        <th>Status</th>
+                                        <th>Toggle</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vehiclesTableBody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Drivers Table -->
+                    <div class="flex-column" style="gap: 8px; margin-top: 12px;">
+                        <h3 style="font-size: 14px; font-weight: 700;">Pilots & Drivers Log</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Pilot Name</th>
+                                        <th>License Number</th>
+                                        <th>Assigned Truck</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="driversTableBody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Citizens Table -->
+                    <div class="flex-column" style="gap: 8px; margin-top: 12px;">
+                        <h3 style="font-size: 14px; font-weight: 700;">Registered Citizens Directory</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Citizen Name</th>
+                                        <th>Locality Address</th>
+                                        <th>Phone</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="citizensTableBody">
+                                    <!-- Populated by admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: BROADCASTS -->
+                <div id="broadcastAlerts" class="admin-tab-content">
+                    <h3 style="font-size: 15px; font-weight: 700;">Broadcast Alert Center</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: -8px;">Send emergency alerts directly to all citizens' screens.</p>
+                    
+                    <form id="broadcastForm" class="card" style="gap: 12px;">
+                        <div class="form-group">
+                            <label for="broadcastTitle">Alert Header / Title</label>
+                            <input type="text" id="broadcastTitle" class="form-input" placeholder="e.g. Schedule Alteration" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="broadcastBody">Alert Body Text</label>
+                            <textarea id="broadcastBody" class="form-input" rows="4" placeholder="e.g. Waste collection delayed by 2 hours due to rain..." style="resize: none;" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            Publish Broadcast Alert <i class="fas fa-bullhorn"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TAB 5: ANALYTICS REPORTS -->
+                <div id="analyticsReports" class="admin-tab-content">
+                    <h3 style="font-size: 15px; font-weight: 700;">Waste Tonnage Reports</h3>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: -8px;">Monthly solid waste collection metrics in Metric Tons.</p>
+                    
+                    <!-- SVG Chart -->
+                    <div class="card" style="align-items: center; justify-content: center; padding: 20px;">
+                        <svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Graph grid lines -->
+                            <line x1="40" y1="20" x2="40" y2="160" stroke="var(--border-dark)" stroke-width="2"/>
+                            <line x1="40" y1="160" x2="280" y2="160" stroke="var(--border-dark)" stroke-width="2"/>
+                            
+                            <line x1="40" y1="110" x2="280" y2="110" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+                            <line x1="40" y1="60" x2="280" y2="60" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+                            
+                            <!-- Graph Labels -->
+                            <text x="12" y="165" style="font-size: 9px; fill: var(--text-secondary);">0T</text>
+                            <text x="12" y="115" style="font-size: 9px; fill: var(--text-secondary);">100T</text>
+                            <text x="12" y="65" style="font-size: 9px; fill: var(--text-secondary);">200T</text>
+                            
+                            <!-- Bar 1: June (120T) -> height = 120/200 * 140 = 84px. y = 160 - 84 = 76 -->
+                            <rect x="70" y="76" width="30" height="84" fill="#0D9488" rx="3"/>
+                            <text x="75" y="176" style="font-size: 9px; font-weight:700; fill: var(--text-secondary);">June</text>
+                            <text x="75" y="70" style="font-size: 9px; font-weight:700; fill: var(--text-primary);">120T</text>
+                            
+                            <!-- Bar 2: July (155T) -> height = 155/200 * 140 = 108.5px. y = 160 - 108.5 = 51.5 -->
+                            <rect x="135" y="51.5" width="30" height="108.5" fill="#10B981" rx="3"/>
+                            <text x="140" y="176" style="font-size: 9px; font-weight:700; fill: var(--text-secondary);">July</text>
+                            <text x="140" y="45" style="font-size: 9px; font-weight:700; fill: var(--text-primary);">155T</text>
+                            
+                            <!-- Bar 3: August (180T) -> height = 180/200 * 140 = 126px. y = 160 - 126 = 34 -->
+                            <rect x="200" y="34" width="30" height="126" fill="#3B82F6" rx="3"/>
+                            <text x="202" y="176" style="font-size: 9px; font-weight:700; fill: var(--text-secondary);">August</text>
+                            <text x="205" y="28" style="font-size: 9px; font-weight:700; fill: var(--text-primary);">180T</text>
+                        </svg>
+                    </div>
+
+                    <!-- Summary Card -->
+                    <div class="card" style="background-color: var(--primary-light); border-color: rgba(16, 185, 129, 0.2);">
+                        <h4 style="font-size: 13px; font-weight: 700; color: var(--primary-hover);"><i class="fas fa-chart-line"></i> Efficiency Index</h4>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.4;">
+                            Waste collection metrics increased by 16% this month. Fuel consumption dropped by 8% due to route scheduling optimizations.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        
+
+    </div>
+
+    <!-- Core Script Links -->
+    <script src="../js/config.js"></script><script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        // Tab routing helper
+        function switchAdminTab(tabId, btn) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.admin-tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+
+            // Remove active style from tabs
+            const tabButtons = document.querySelectorAll('.admin-tab-btn');
+            tabButtons.forEach(b => b.classList.remove('active'));
+
+            // Active clicked tab
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

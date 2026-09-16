@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Collection Schedule</title>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Links -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .calendar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 8px;
+        }
+
+        .calendar-day-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--text-primary);
+            background-color: var(--bg-app);
+            flex-shrink: 0;
+            border: 2px solid var(--border-dark);
+        }
+
+        .calendar-day-active {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+            color: var(--primary-hover);
+        }
+
+        .bin-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .bin-green { background-color: var(--primary); }
+        .bin-blue { background-color: var(--info); }
+        .bin-red { background-color: var(--danger); }
+    </style>
+</head>
+<body>
+
+    <!-- Device Frame Simulator -->
+    <div class="device-container">
+        
+        
+
+        
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="app-title-group">
+                <a href="citizen-dashboard.html" style="color: var(--text-primary); margin-right: 8px; font-size: 16px;"><i class="fas fa-chevron-left"></i></a>
+                <h1>Collection Schedule</h1>
+            </div>
+        </header>
+
+        <!-- Screen Content -->
+        <div class="device-screen">
+            <div class="app-content">
+                
+                <!-- Ward selector dropdown -->
+                <div class="card">
+                    <div class="form-group">
+                        <label for="scheduleWard">Choose Locality Ward</label>
+                        <select id="scheduleWard" class="form-input" style="appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill=%27gray%27 height=%2724%27 viewBox=%270 0 24 24%27 width=%2724%27 xmlns=%27http://www.w3.org/2000/svg%27><path d=%27M7 10l5 5 5-5z%27/><path d=%27M0 0h24v24H0z%27 fill=%27none%27/></svg>'); background-repeat: no-repeat; background-position: right 12px center;" onchange="changeWardSchedule(this.value)">
+                            <option value="Ward 4">Ward 4 - Kothrud (08:30 AM - 11:30 AM)</option>
+                            <option value="Ward 9">Ward 9 - Aundh (09:00 AM - 12:00 PM)</option>
+                            <option value="Ward 12">Ward 12 - Shivajinagar (07:00 AM - 10:00 AM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Schedule List -->
+                <div class="flex-column" style="gap: 4px;">
+                    <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 8px;">Weekly Collection Days</h3>
+
+                    <!-- Monday -->
+                    <div class="calendar-row">
+                        <div class="flex-row" style="gap: 12px;">
+                            <div class="calendar-day-circle">Mon</div>
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 700;">Organic Waste</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Wet bins / Kitchen scrap</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-success">Green Bin</span>
+                    </div>
+
+                    <!-- Tuesday -->
+                    <div class="calendar-row">
+                        <div class="flex-row" style="gap: 12px;">
+                            <div class="calendar-day-circle">Tue</div>
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 700;">Recyclables</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Paper, plastic, metal scrap</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-info">Blue Bin</span>
+                    </div>
+
+                    <!-- Wednesday -->
+                    <div class="calendar-row">
+                        <div class="flex-row" style="gap: 12px;">
+                            <div class="calendar-day-circle calendar-day-active">Wed</div>
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 700;">Organic Waste</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Wet waste & garden trimmings</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-success">Green Bin</span>
+                    </div>
+
+                    <!-- Thursday -->
+                    <div class="calendar-row">
+                        <div class="flex-row" style="gap: 12px;">
+                            <div class="calendar-day-circle">Thu</div>
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 700;">Recyclables</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Dry packaging waste</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-info">Blue Bin</span>
+                    </div>
+
+                    <!-- Friday -->
+                    <div class="calendar-row">
+                        <div class="flex-row" style="gap: 12px;">
+                            <div class="calendar-day-circle">Fri</div>
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 700;">Organic Waste</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Wet bins only</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-success">Green Bin</span>
+                    </div>
+
+                    <!-- Saturday -->
+                    <div class="calendar-row" style="border-left: 3px solid var(--danger);">
+                        <div class="flex-row" style="gap: 12px;">
+                            <div class="calendar-day-circle" style="color: var(--danger); border-color: #FCA5A5;">Sat</div>
+                            <div>
+                                <h4 style="font-size: 14px; font-weight: 700;">Hazardous & E-Waste</h4>
+                                <p style="font-size: 12px; color: var(--text-secondary);">Batteries, bulbs, medical packs</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-danger">Red Bin</span>
+                    </div>
+                </div>
+
+                <!-- Segregation guide -->
+                <div class="card" style="background-color: var(--primary-light); border-color: rgba(16, 185, 129, 0.2);">
+                    <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-hover); display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-info-circle"></i> Segregation Protocol Guide
+                    </h4>
+                    <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 4px;">
+                        Strict separation of dry and wet waste is mandated by Municipal Solid Waste rules. Wet waste is processed at biogas complexes, and dry waste goes to recycling plants.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Tab Navigation -->
+        <nav class="bottom-nav">
+            <a href="citizen-dashboard.html" class="bottom-nav-item bottom-nav-item-active">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="tracking.html" class="bottom-nav-item">
+                <i class="fas fa-map-marked-alt"></i>
+                Track
+            </a>
+            <a href="complaints.html" class="bottom-nav-item">
+                <i class="fas fa-clipboard-list"></i>
+                Complaints
+            </a>
+            <a href="profile.html" class="bottom-nav-item">
+                <i class="fas fa-user-circle"></i>
+                Profile
+            </a>
+        </nav>
+
+        
+
+    </div>
+
+    <!-- Core Script Links -->
+    <script src="../js/config.js"></script><script src="../js/app.js"></script>
+    <script>
+        function changeWardSchedule(value) {
+            showToast(`Loaded schedule for ${value}`, 'info');
+        }
+    </script>
+</body>
+</html>

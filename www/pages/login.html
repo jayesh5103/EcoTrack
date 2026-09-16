@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Login</title>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Links -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100%;
+            padding: 32px 24px;
+            gap: 24px;
+        }
+
+        .auth-header {
+            text-align: center;
+        }
+
+        .auth-header .logo-wrapper {
+            width: 64px;
+            height: 64px;
+            background-color: var(--primary-light);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            font-size: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .auth-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .auth-header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: var(--primary);
+        }
+
+        .forgot-pass {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* Mock credentials helper box */
+        .mock-creds-card {
+            background-color: var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            border: 1px dashed var(--text-muted);
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mock-creds-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mock-creds-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: var(--text-secondary);
+        }
+
+        .mock-creds-list code {
+            background-color: var(--bg-card);
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Device Frame Simulator -->
+    <div class="device-container">
+        
+        
+
+        
+
+        <!-- Screen Content -->
+        <div class="device-screen">
+            
+            <div class="auth-container">
+                <!-- Back arrow to index -->
+                <div>
+                    <a href="../index.html" style="color: var(--text-secondary); font-size: 20px;"><i class="fas fa-arrow-left"></i></a>
+                </div>
+
+                <!-- Header -->
+                <div class="auth-header">
+                    <div class="logo-wrapper">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h2>Welcome back!</h2>
+                    <p>Login to track garbage collections</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="flex-column" style="gap: 16px;">
+                    
+                    <!-- Username/Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                    </div>
+
+                    <!-- Remember Me / Forgot Password -->
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe"> Remember me
+                        </label>
+                        <a href="#" class="forgot-pass" onclick="showToast('Password reset mail sent! (Simulation)', 'success')">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary m-t-8">
+                        Sign In <i class="fas fa-sign-in-alt"></i>
+                    </button>
+                </form>
+
+                <!-- Mock Credentials Helper Card -->
+                <div class="mock-creds-card">
+                    <div class="mock-creds-title">
+                        <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+                        <span>Mock Academic Credentials:</span>
+                    </div>
+                    <ul class="mock-creds-list">
+                        <li>Citizen: <code>citizen@ecotrack.com</code></li>
+                        <li>Driver: <code>driver@ecotrack.com</code></li>
+                        <li>Admin: <code>admin@ecotrack.com</code></li>
+                        <li>Password: <code>password123</code> for all</li>
+                    </ul>
+                </div>
+
+                <!-- Sign Up Footer -->
+                <div class="auth-footer">
+                    Don't have an account? <a href="register.html" id="signUpLink">Register</a>
+                </div>
+            </div>
+
+        </div>
+
+        
+
+    </div>
+
+    <!-- Core Script Links -->
+    <script src="../js/app.js?v=2"></script>
+    <script src="../js/auth.js?v=2"></script>
+    <script>
+        // Auto select credentials based on selected role on index.html
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const role = params.get('role');
+            if (role) {
+                // Customize signup link
+                document.getElementById('signUpLink').href = `register.html?role=${role}`;
+            }
+        });
+    </script>
+</body>
+</html>

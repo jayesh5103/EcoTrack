@@ -1,0 +1,9 @@
+{
+  "appId": "com.ecotrack.app",
+  "appName": "EcoTrack",
+  "webDir": "www",
+  "server": {
+    "cleartext": true,
+    "androidScheme": "http"
+  }
+}
