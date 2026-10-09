@@ -1,10 +1,14 @@
 // EcoTrack Configuration
-// Change API_BASE_URL to your local IP address (e.g., http://192.168.1.100:8080) for testing on mobile device.
-// Keep as http://localhost:8080 for web browser testing.
 
-const CONFIG = {
-    API_BASE_URL: 'http://192.168.1.21:8080'
-};
+// Uncomment the ONE you are using right now:
 
-// Expose to window for easy access
+// 1. FOR WEB BROWSER TESTING ON YOUR MAC:
+// const CONFIG = { API_BASE_URL: 'http://localhost:8080' };
+
+// 2. FOR ANDROID EMULATOR (Android Studio):
+// const CONFIG = { API_BASE_URL: 'http://10.0.2.2:8080' };
+
+// 3. FOR PHYSICAL PHONE (Bypasses Wi-Fi blocking!):
+const CONFIG = { API_BASE_URL: 'https://tender-crews-listen.loca.lt' };
+
 window.CONFIG = CONFIG;

@@ -109,11 +109,35 @@ For academic evaluation, use the pre-seeded credentials:
 
 ---
 
-## 📱 How to Convert to an Android Mobile App (Capacitor)
+## 📱 How to Run the Android App (Simple Daily Process)
 
-Capacitor makes it extremely easy to convert this HTML/CSS/JS web asset structure into a fully functional native Android `.apk` package.
+Since the Android project is already set up, you only need to follow these easy steps to open and run the app on an emulator or your phone:
 
-Follow these command steps:
+### 1. Sync any changes
+If you made any changes to your HTML, CSS, or JS files, synchronize them with the Android project by running:
+```bash
+npx cap sync
+```
+
+### 2. Open Android Studio
+To launch the project in Android Studio, run:
+```bash
+npx cap open android
+```
+
+### 3. Run the App
+Once Android Studio opens:
+1. Wait for it to finish "syncing" or "indexing" (watch the progress bar at the bottom right).
+2. Select your Android Emulator or connected physical device from the device dropdown at the top.
+3. Click the green **Play (Run)** button to launch the app!
+
+*(Note: If you haven't installed the project dependencies yet, run `npm install` first.)*
+
+---
+
+## 🛠️ (Optional) How the Web App was Initially Converted to Android
+
+Capacitor makes it extremely easy to convert this HTML/CSS/JS web asset structure into a fully functional native Android `.apk` package. The following steps **have already been completed** for this project, but are kept here for reference:
 
 ### 1. Initialize Node Package Manager
 In the project directory root, run:
@@ -145,16 +169,3 @@ Generate the native Android studio folder structure:
 ```bash
 npx cap add android
 ```
-
-### 6. Sync Web Assets
-Any time you modify files in your web project (HTML, CSS, JS), copy those changes over to the native android files by running:
-```bash
-npx cap sync
-```
-
-### 7. Run & Compile on Android
-Open the project in Android Studio to build your Signed APK/AAB package, run tests, or debug on physical devices:
-```bash
-npx cap open android
-```
-*(Ensure Android Studio and the Android SDK are installed on your desktop system. Select "Build > Build Bundle(s) / APK(s) > Build APK" in Android Studio to export the installer)*.
